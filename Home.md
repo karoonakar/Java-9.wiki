@@ -45,9 +45,11 @@ _Note:_ Above comparison does not mean that in JAVA 9 JAR’s are replaced by mo
 
 
 Modularity in Java 9 achieved through following three areas:
-•	A Modular JDK and JRE
-•	Encapsulating internals of JDK and JRE 
-•	A modular system for application developers
+
+* A Modular JDK and JRE
+* Encapsulating internals of JDK and JRE 
+* A modular system for application developers
+
 The module system (JSR 376 and JEP 261), is integrated into JDK 9. While the modularisation of the JDK and hiding platform internals offer a lot of benefits, Modularity as an architectural principle helps creating maintainable code. In a modular code base changes to implementation code are much better isolated, making it easier to reason about changes. For example rt.jar (runtime.jar) in JDK was a single monolith jar which was around 20 year old and managing change, adding new feature along with maintain backward compatibility was very challenging.
 
  
