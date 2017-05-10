@@ -29,12 +29,19 @@ Java classes and objects are unable to provide modular constructs in true sense 
 ### Shortcomings with Packages as a modular solution
 A package provides some abstraction to the Java programming. They have facilities for unique coding namespaces and configuration contexts. But, package conventions are easily circumvented, frequently leading to an environment of dangerous compile-time couplings. At present modularity in Java accomplished using package namespaces, JavaBeans conventions, and with framework configurations like Spring. Java provides package namespaces and scope visibility to use as a tool for creating modular compile-time and deployment-time mechanisms. But these language features are easily avoidable and does not force developer to implement in true sense.
 
+
+***
+
 ### JAR vs Java 9 Modules
 JAR	Java 9 Modules
 Jar has Name, but at run time JAR’s name does not have any significance.	Module has name and this name is used to specify dependency at compile and runtime.
 Jar groups code but does not have encapsulation, class in one JAR can be accessed by any other JAR or class.	Module group codes, hides the internal implementation and provide clear interface to access the encapsulated packages.
 JAR is not-self contained, if a JAR needs other JAR to achieve its functionality it does not express itself, yes there are tools like Maven but it is not a solution of JDK platform.	Module has a clear list of dependency modules which requires completing its functionality.
-Note: Above comparison does not mean that in JAVA 9 JAR’s are replaced by modules, JAR’s are still used but now a JAR can be a modular jar. A modular jar is very similar to a regular jar, but it also contains a compiled module-info.class.
+
+_Note:_ Above comparison does not mean that in JAVA 9 JAR’s are replaced by modules, JAR’s are still used but now a JAR can be a modular jar. A modular jar is very similar to a regular jar, but it also contains a compiled module-info.class.
+
+
+***
 
 
 Modularity in Java 9 achieved through following three areas:
@@ -44,7 +51,6 @@ Modularity in Java 9 achieved through following three areas:
 The module system (JSR 376 and JEP 261), is integrated into JDK 9. While the modularisation of the JDK and hiding platform internals offer a lot of benefits, Modularity as an architectural principle helps creating maintainable code. In a modular code base changes to implementation code are much better isolated, making it easier to reason about changes. For example rt.jar (runtime.jar) in JDK was a single monolith jar which was around 20 year old and managing change, adding new feature along with maintain backward compatibility was very challenging.
 
  
-
 In Java 9 Java.base is the module where all modules are implicitly dependent on it. Every arrow indicates a uni-directional dependency between modules. For example, java.xml depends on java.base. Every module implicitly depends on java.base this implicit dependency is only shown when java.base is the sole dependency for a given module, as is the case with java.xml In other case For example, java.logging has many incoming dependencies, meaning it used by many other platform modules.
 Another thing to note is how all dependencies point downward. There are no cycles in this graph. That’s not by accident: the Java module system does not allow circular dependencies between modules.
 Modules like jdk.httpserver, are not part of the Java SE specification they belongs to Java EE. They share the java.* prefix for module names. Modules like jdk.httpserver contain implementations of tools and APIs. Where such implementations live is not mandated by the Java SE specification, but of course such modules are essential to a fully functioning Java platform. There are many more modules in the JDK, most of them in the jdk.* namespace. There are two important modules java.se and java.se.ee. These are so-called aggregator modules and they serve to logically group several other modules. 
