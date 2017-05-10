@@ -4,10 +4,10 @@ Java 9 is coming with multiple new enhancements and one important feature is mod
 The question is why now Java 9 is providing to build true modular applications, Since Java 9 is maintaining backwards compatibility as well, developers can still write and developed application in previous fashion, let’s discuss what really need to build a modular application and its advantages. But before that let’s see how the existing approach is unable to achieve modularity in true sense.
 
 ## Challenges or problem in older approach
-•	Classpath or JAR hell
-•	Shortcomings with JAR as modular solution
-•	Shortcomings with Packages as  modular solution
-•	Shortcomings with Classes and Objects as modular solution
+* Classpath or JAR hell
+* Shortcomings with JAR as modular solution
+* Shortcomings with Packages as  modular solution
+* Shortcomings with Classes and Objects as modular solution
 
 ### Classpath or JAR hell
 A number of scenarios could lead an application runtime configuration to this condition.
@@ -25,7 +25,8 @@ In short, JARs tries to attempt to achieve modularization, but they don't fulfil
 
 ### Shortcomings with Classes and Objects as modular solution
 Java classes and objects are unable to provide modular constructs in true sense in spite it follows the object-oriented programming where Java stresses and sometimes enforces uniqueness, data encapsulation, and loose coupling but still object orientated approach does not solve the problems like: Identity at the object level is unreliable, interfaces are not versioned and classes are not unique at the deployment level. Loose coupling is just a practice, but not enforced in java. 
-Shortcomings with Packages as a modular solution
+
+### Shortcomings with Packages as a modular solution
 A package provides some abstraction to the Java programming. They have facilities for unique coding namespaces and configuration contexts. But, package conventions are easily circumvented, frequently leading to an environment of dangerous compile-time couplings. At present modularity in Java accomplished using package namespaces, JavaBeans conventions, and with framework configurations like Spring. Java provides package namespaces and scope visibility to use as a tool for creating modular compile-time and deployment-time mechanisms. But these language features are easily avoidable and does not force developer to implement in true sense.
 
 ### JAR vs Java 9 Modules
