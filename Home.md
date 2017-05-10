@@ -1,15 +1,15 @@
-Welcome to the Java-9 Modularity
+# Welcome to the Java-9 Modularity
 
 Java 9 is coming with multiple new enhancements and one important feature is module-system, also called as Jigsaw or Java 9 modularity. Modularity is a general concept in the world of software development, it applies to implement an application as a number of unique modules, rather than as a single monolithic application. A standardized interface is used to enable the modules to communicate among them. This may help application to minimize coupling, optimize development, and reduce system complexity that is why a native support for Java modularity was required very much. 
 The question is why now Java 9 is providing to build true modular applications, Since Java 9 is maintaining backwards compatibility as well, developers can still write and developed application in previous fashion, let’s discuss what really need to build a modular application and its advantages. But before that let’s see how the existing approach is unable to achieve modularity in true sense.
 
-# Challenges or problem in older approach
+## Challenges or problem in older approach
 •	Classpath or JAR hell
 •	Shortcomings with JAR as modular solution
 •	Shortcomings with Packages as  modular solution
 •	Shortcomings with Classes and Objects as modular solution
 
-## Classpath or JAR hell
+### Classpath or JAR hell
 A number of scenarios could lead an application runtime configuration to this condition.
 In previous version of JAVA, JRE allows for arbitrarily JAR loading mechanisms, classpath has no structure it could be very long and lengthy, developer does not know that all classes mapped on the classpath, really exist and will be loaded, it can be only confirmed only at run-time when application runs to specific code path.
 
@@ -17,18 +17,18 @@ Let’s consider a situation where a Java application developer provides an upda
 
 Another example of JAR hell could be where two or more module in same application depends on different versions of a third-party library. Using standard class-loading facilities, only one version of the third-party library will be available at runtime, leading to errors in at least one module or process.
 
-## Shortcomings with JAR as modular solution
+### Shortcomings with JAR as modular solution
 JAR files have no intrinsic uniqueness, apart from a rarely used version number, which is hidden in JAR’s manifest file. The JAR file and the optional manifest are not used as modularity conventions within the Java runtime environment. So the package names of classes in the file and their participation in a classpath are the only parts of the JAR structure.
 JAR does not have encapsulation any class in the classpath can access another class in any JAR. JAR’s simply provides the illusion that code is separated any malicious code can also access any public class and harm the application.
 
 In short, JARs tries to attempt to achieve modularization, but they don't fulfil all the requirements for a true modular environment. No Structure, no encapsulation, one jar can access another jar code and work as a monolith application, which decries maintainability 
 
-## Shortcomings with Classes and Objects as modular solution
+### Shortcomings with Classes and Objects as modular solution
 Java classes and objects are unable to provide modular constructs in true sense in spite it follows the object-oriented programming where Java stresses and sometimes enforces uniqueness, data encapsulation, and loose coupling but still object orientated approach does not solve the problems like: Identity at the object level is unreliable, interfaces are not versioned and classes are not unique at the deployment level. Loose coupling is just a practice, but not enforced in java. 
 Shortcomings with Packages as a modular solution
 A package provides some abstraction to the Java programming. They have facilities for unique coding namespaces and configuration contexts. But, package conventions are easily circumvented, frequently leading to an environment of dangerous compile-time couplings. At present modularity in Java accomplished using package namespaces, JavaBeans conventions, and with framework configurations like Spring. Java provides package namespaces and scope visibility to use as a tool for creating modular compile-time and deployment-time mechanisms. But these language features are easily avoidable and does not force developer to implement in true sense.
 
-## JAR vs Java 9 Modules
+### JAR vs Java 9 Modules
 JAR	Java 9 Modules
 Jar has Name, but at run time JAR’s name does not have any significance.	Module has name and this name is used to specify dependency at compile and runtime.
 Jar groups code but does not have encapsulation, class in one JAR can be accessed by any other JAR or class.	Module group codes, hides the internal implementation and provide clear interface to access the encapsulated packages.
