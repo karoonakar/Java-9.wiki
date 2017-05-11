@@ -69,9 +69,9 @@ Java modularity also provides feature to manage images, where it helps to create
 
 **Strong Encapsulation:** - Hides internal implementation and clear public API
 
-**Well-defined interfaces:** - Well defined interface for interaction, achieved with export keyword, Modules provide a list of all the packages of this particular module that are considered public API and thus usable by other modules. If a class is not in an exported package, no one outside of your module can access it – even if it is public. The keyword export takes package name as parameter.
+**Well-defined interfaces:** - Well defined interface for interaction, achieved with export keyword, Modules provide a list of all the packages of this particular module that are considered public API and thus usable by other modules. If a class is not in an exported package, no one outside of your module can access it – even if it is public. **The keyword export takes package name as parameter.**
 
-**Explicit Dependencies:** - List all required modules which are dependencies, achieved with  requires keyword provides list of modules that this module depends on – all public types that those modules export are accessible by the module in question. The Jigsaw team is trying to establish the phrase “reading another module”. The keyword exports take module name as parameter.
+**Explicit Dependencies:** - List all required modules which are dependencies, achieved with  requires keyword provides list of modules that this module depends on – all public types that those modules export are accessible by the module in question. The Jigsaw team is trying to establish the phrase “reading another module”. **The keyword requires take module name as parameter.**
 
 **_Note: -_ Modules are defined into a file call module descriptor and if any package is not listed with export keyword will be encapsulated, not accessible by any other module and treated as internal to the module.**
 
