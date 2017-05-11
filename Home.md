@@ -53,7 +53,7 @@ In Java 9 Java.base is the module where all modules are implicitly dependent on 
 Another thing to note is how all dependencies point downward. There are no cycles in this graph. That’s not by accident: the Java module system does not allow circular dependencies between modules.
 Modules like jdk.httpserver, are not part of the Java SE specification they belongs to Java EE. They share the java.* prefix for module names. Modules like jdk.httpserver contain implementations of tools and APIs. Where such implementations live is not mandated by the Java SE specification, but of course such modules are essential to a fully functioning Java platform. There are many more modules in the JDK, most of them in the jdk.* namespace. There are two important modules java.se and java.se.ee. These are so-called aggregator modules and they serve to logically group several other modules. 
 
-_**Note:_ Full list of platform modules can be found by running command java --list-modules**
+**_Note:_ Full list of platform modules can be found by running command java --list-modules**
 
 ### Advantage of Java 9 Modularity
 A full-featured and efficient Java module system facilitates separation of code into distinct, easily understood, and loosely coupled modules. Dependencies are clearly specified and strictly enforced. Provide facility to allow modules to be upgraded without having a negative impact on other modules.
