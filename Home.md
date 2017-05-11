@@ -33,6 +33,7 @@ A package provides some abstraction to the Java programming. They have facilitie
 ***
 
 ### JAR vs Java 9 Modules
+![](https://github.com/karoonakar/Java-9/blob/master/img/jar_vs_modules.png)
 JAR	Java 9 Modules
 Jar has Name, but at run time JAR’s name does not have any significance.	Module has name and this name is used to specify dependency at compile and runtime.
 Jar groups code but does not have encapsulation, class in one JAR can be accessed by any other JAR or class.	Module group codes, hides the internal implementation and provide clear interface to access the encapsulated packages.
