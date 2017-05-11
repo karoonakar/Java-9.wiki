@@ -35,7 +35,7 @@ A package provides some abstraction to the Java programming. They have facilitie
 ### JAR vs Java 9 Modules
 ![](https://github.com/karoonakar/Java-9/blob/master/img/jar_vs_modules.png)
 
-_Note:_ Above comparison does not mean that in JAVA 9 JAR’s are replaced by modules, JAR’s are still used but now a JAR can be a modular jar. A modular jar is very similar to a regular jar, but it also contains a compiled module-info.class.
+**_Note:_ Above comparison does not mean that in JAVA 9 JAR’s are replaced by modules, JAR’s are still used but now a JAR can be a modular jar. A modular jar is very similar to a regular jar, but it also contains a compiled module-info.class.**
 
 ***
 
@@ -52,31 +52,30 @@ The module system (JSR 376 and JEP 261), is integrated into JDK 9. While the mod
 In Java 9 Java.base is the module where all modules are implicitly dependent on it. Every arrow indicates a uni-directional dependency between modules. For example, java.xml depends on java.base. Every module implicitly depends on java.base this implicit dependency is only shown when java.base is the sole dependency for a given module, as is the case with java.xml In other case For example, java.logging has many incoming dependencies, meaning it used by many other platform modules.
 Another thing to note is how all dependencies point downward. There are no cycles in this graph. That’s not by accident: the Java module system does not allow circular dependencies between modules.
 Modules like jdk.httpserver, are not part of the Java SE specification they belongs to Java EE. They share the java.* prefix for module names. Modules like jdk.httpserver contain implementations of tools and APIs. Where such implementations live is not mandated by the Java SE specification, but of course such modules are essential to a fully functioning Java platform. There are many more modules in the JDK, most of them in the jdk.* namespace. There are two important modules java.se and java.se.ee. These are so-called aggregator modules and they serve to logically group several other modules. 
-Note: Full list of platform modules can be found by running command java --list-modules.
 
-Advantage of Java 9 Modularity
+_**Note:_ Full list of platform modules can be found by running command java --list-modules**
+
+### Advantage of Java 9 Modularity
 A full-featured and efficient Java module system facilitates separation of code into distinct, easily understood, and loosely coupled modules. Dependencies are clearly specified and strictly enforced. Provide facility to allow modules to be upgraded without having a negative impact on other modules.
 Modularity enables TDD and agility genuinely to do functional testing in isolation and engage in parallel development during a given sprint of project. This increases efficiency throughout the entire software development lifecycle.
 Java modularity also provides feature to manage images, where it helps to create portable and light weight executable images which can be plugged easily with tools like Dockers.
-What is a Module: A Module has name, it groups related code and is self-contained, and it expresses list of dependencies what it needs to complete its functionality. The name of module follows similar to the package convention, e.g. org.code.mymodule, to avoid conflicts.
 
+**What is a Module:** A Module has name, it groups related code and is self-contained, and it expresses list of dependencies what it needs to complete its functionality. The name of module follows similar to the package convention, e.g. org.code.mymodule, to avoid conflicts.
+
+ ![](https://github.com/karoonakar/Java-9/blob/master/img/java_9_module.png)
  
- 
 
-There are three key attributes of Modularity
+### There are three key attributes of Modularity
 
-Strong Encapsulation: - Hides internal implementation and clear public API
+**Strong Encapsulation:** - Hides internal implementation and clear public API
 
-Well-defined interfaces: - Well defined interface for interaction, achieved with export keyword, Modules provide a list of all the packages of this particular module that are considered public API and thus usable by other modules. If a class is not in an exported package, no one outside of your module can access it – even if it is public. The keyword export takes package name as parameter.
-Explicit Dependencies: - List all required modules which are dependencies, achieved with  requires keyword provides list of modules that this module depends on – all public types that those modules export are accessible by the module in question. The Jigsaw team is trying to establish the phrase “reading another module”. The keyword exports take module name as parameter.
-Note: - Modules are defined into a file call module descriptor and if any package is not listed with export keyword will be encapsulated, not accessible by any other module and treated as internal to the module.
- There is a shift from Java 8, every public type on your classpath is accessible by every other type. With Jigsaw, accessibility of Java types evolves from
-Java8 vs Java 9 Access Modifiers
-Java 8	Java 9 
-public	public => accessible  to every other class, packages  who reads this module (with exports)
+**Well-defined interfaces:** - Well defined interface for interaction, achieved with export keyword, Modules provide a list of all the packages of this particular module that are considered public API and thus usable by other modules. If a class is not in an exported package, no one outside of your module can access it – even if it is public. The keyword export takes package name as parameter.
 
-public => accessible only to all other class, packages within that module
-private	Private (same as Java 8)
-Default	Default (same as Java 8)
-protected	Protected (same as Java 8)
+**Explicit Dependencies:** - List all required modules which are dependencies, achieved with  requires keyword provides list of modules that this module depends on – all public types that those modules export are accessible by the module in question. The Jigsaw team is trying to establish the phrase “reading another module”. The keyword exports take module name as parameter.
 
+**_Note: -_ Modules are defined into a file call module descriptor and if any package is not listed with export keyword will be encapsulated, not accessible by any other module and treated as internal to the module.**
+
+There is a shift from Java 8, every public type on your classpath is accessible by every other type. With Jigsaw, accessibility of Java types evolves from.
+
+### Java8 vs Java 9 Access Modifiers
+![](https://github.com/karoonakar/Java-9/blob/master/img/java_9_access_modifiers.png)
