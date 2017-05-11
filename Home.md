@@ -34,18 +34,12 @@ A package provides some abstraction to the Java programming. They have facilitie
 
 ### JAR vs Java 9 Modules
 ![](https://github.com/karoonakar/Java-9/blob/master/img/jar_vs_modules.png)
-JAR	Java 9 Modules
-Jar has Name, but at run time JAR’s name does not have any significance.	Module has name and this name is used to specify dependency at compile and runtime.
-Jar groups code but does not have encapsulation, class in one JAR can be accessed by any other JAR or class.	Module group codes, hides the internal implementation and provide clear interface to access the encapsulated packages.
-JAR is not-self contained, if a JAR needs other JAR to achieve its functionality it does not express itself, yes there are tools like Maven but it is not a solution of JDK platform.	Module has a clear list of dependency modules which requires completing its functionality.
 
 _Note:_ Above comparison does not mean that in JAVA 9 JAR’s are replaced by modules, JAR’s are still used but now a JAR can be a modular jar. A modular jar is very similar to a regular jar, but it also contains a compiled module-info.class.
 
-
 ***
 
-
-Modularity in Java 9 achieved through following three areas:
+### Modularity in Java 9 achieved through following three areas:
 
 * A Modular JDK and JRE
 * Encapsulating internals of JDK and JRE 
@@ -53,6 +47,7 @@ Modularity in Java 9 achieved through following three areas:
 
 The module system (JSR 376 and JEP 261), is integrated into JDK 9. While the modularisation of the JDK and hiding platform internals offer a lot of benefits, Modularity as an architectural principle helps creating maintainable code. In a modular code base changes to implementation code are much better isolated, making it easier to reason about changes. For example rt.jar (runtime.jar) in JDK was a single monolith jar which was around 20 year old and managing change, adding new feature along with maintain backward compatibility was very challenging.
 
+https://github.com/karoonakar/Java-9/blob/master/img/jdk9_modules.png
  
 In Java 9 Java.base is the module where all modules are implicitly dependent on it. Every arrow indicates a uni-directional dependency between modules. For example, java.xml depends on java.base. Every module implicitly depends on java.base this implicit dependency is only shown when java.base is the sole dependency for a given module, as is the case with java.xml In other case For example, java.logging has many incoming dependencies, meaning it used by many other platform modules.
 Another thing to note is how all dependencies point downward. There are no cycles in this graph. That’s not by accident: the Java module system does not allow circular dependencies between modules.
