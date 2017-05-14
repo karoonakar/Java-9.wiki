@@ -98,13 +98,13 @@ Module descriptor has information on what packages they export, making the modul
 ### Readability  
 Readability is managed between modules through requires clauses in the module descriptor. By definition, every module reads itself and module that requires another module reads the other module but Readability is not transitive by default.
 
-<<Image>>
+![](https://github.com/karoonakar/Java-9/blob/master/img/java_9_module_hierarchy.png)
 
 In above dependency diagram java.desktop does not read java.xml through java.prefs, java.desktop can access types from the java.util.prefs package. However, java.desktop cannot access types from java.xml through its dependency on java.prefs. it is a design trade-off that how we want to manage dependency, transitive dependency can be managed by keyword transitive.
 
 Let’s take an example where “Main” module requires a module “Library” and Library has dependency on three different modules and “Main” prefers to read all packages through “Library” module.
 
-<<Image>>
+![](https://github.com/karoonakar/Java-9/blob/master/img/module_transitive_readability.png)
 
 The above module dependency will be described as follows.
 
