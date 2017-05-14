@@ -2,7 +2,7 @@
 
 Java 9 is about to release with many new enhancements and one important feature is module-system, also called as Jigsaw or Java 9 modularity. Modularity is a general concept in the world of software development, it applies to implement an application as a number of unique modules, rather than as a single monolithic application. A standardized interface is used to enable the modules to communicate among them. This may help application to minimize coupling, optimize development, and reduce system complexity that is why a native support for Java modularity was required very much. 
 
-Let's see what Java 9 is providing to build true modular applications, where Java 9 is maintaining backwards compatibility as well, developers can still write and developed application in previous fashion, will discuss what really need to build a modular application and its advantages. But before that let’s see how the existing approach is unable to achieve modularity in true sense.
+Let's see what Java 9 is providing to build a true modular application, where Java 9 is maintaining backwards compatibility as well, developers can still write and developed application in previous fashion, will discuss what really need to build a modular application and its advantages. But before that let’s see how the existing approach is unable to achieve modularity in true sense.
 
 ## Challenges or problem in older approach
 * Classpath or JAR hell
