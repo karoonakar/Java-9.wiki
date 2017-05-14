@@ -80,3 +80,44 @@ There is a shift from Java 8, every public type on your classpath is accessible 
 
 ### Java8 vs Java 9 Access Modifiers
 ![](https://github.com/karoonakar/Java-9/blob/master/img/java_9_access_modifiers.png)
+
+### Creating first Module
+In order to create module a module descriptor “module-info.java” is used. To declare a module a new keyword module is used, followed by the module name. The name must match the name of the directory containing the module descriptor. A module is generally more than just a descriptor, it provides a strategy where developer can provide right interface to the module and keep internal package encapsulated into module. Following is the structure of a typical module
+
+module <ModuleName> 
+{
+requires <ModuleName>
+exports <Package Name> 
+}
+
+### Module Resolution
+In Java-9 module resolution is taken care by JDK at both compile and runtime. JDK uses module descriptors (module-info.java) to resolve the right modules when compiling and running modules. Modules are resolved from the module path, as compare to classpath.  Classpath is a flat list of types, whereas the module path only contains modules. 
+
+Module descriptor has information on what packages they export, making the module path efficiently indexable and which module they require. The Java runtime and compiler know exactly which module to load from the module path when looking for types from a given package. In previous approach they scan through the whole classpath was the only way to locate an arbitrary type. When we run an application packaged as module, we need all of its dependent modules also. Module resolution is the process of computing a minimal required set of modules given a dependency graph and a root module chosen from that graph.
+
+### Readability  
+Readability is managed between modules through requires clauses in the module descriptor. By definition, every module reads itself and module that requires another module reads the other module but Readability is not transitive by default.
+
+<<Image>>
+
+In above dependency diagram java.desktop does not read java.xml through java.prefs, java.desktop can access types from the java.util.prefs package. However, java.desktop cannot access types from java.xml through its dependency on java.prefs. it is a design trade-off that how we want to manage dependency, transitive dependency can be managed by keyword transitive.
+
+Let’s take an example where “Main” module requires a module “Library” and Library has dependency on three different modules and “Main” prefers to read all packages through “Library” module.
+
+<<Image>>
+
+The above module dependency will be described as follows.
+
+module application {
+requires library;
+}
+
+module library {
+requires transitive library.part1;
+requires transitive library.part2;
+requires transitive library.part3;
+}
+
+
+Command to compile a modular application =>
+Command to run a modular application => 
