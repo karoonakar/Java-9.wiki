@@ -82,7 +82,7 @@ There is a shift from Java 8, every public type on your classpath is accessible 
 ![](https://github.com/karoonakar/Java-9/blob/master/img/java_9_access_modifiers.png)
 
 ### Creating first Module
-In order to create module a module descriptor “module-info.java” is used. To declare a module a new keyword module is used, followed by the module name. The name must match the name of the directory containing the module descriptor. A module is generally more than just a descriptor, it provides a strategy where developer can provide right interface to the module and keep internal package encapsulated into module. Following is the structure of a typical module
+In order to create module, a module descriptor “module-info.java” is used. To declare a module, a new keyword module is used, followed by the module name. The name must match the name of the directory containing the module descriptor. A module is generally more than just a descriptor, it provides a strategy where developer can provide right interface to the module and keep internal package encapsulated into module. Following is the structure of a typical module
 
 `module <ModuleName> `
 `{`
