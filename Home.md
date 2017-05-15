@@ -84,11 +84,11 @@ There is a shift from Java 8, every public type on your classpath is accessible 
 ### Creating first Module
 In order to create module a module descriptor “module-info.java” is used. To declare a module a new keyword module is used, followed by the module name. The name must match the name of the directory containing the module descriptor. A module is generally more than just a descriptor, it provides a strategy where developer can provide right interface to the module and keep internal package encapsulated into module. Following is the structure of a typical module
 
-module <ModuleName> 
-{
-requires <ModuleName>
-exports <Package Name> 
-}
+`module <ModuleName> `
+`{`
+`requires <ModuleName>`
+`exports <Package Name> `
+`}`
 
 ### Module Resolution
 In Java-9 module resolution is taken care by JDK at both compile and runtime. JDK uses module descriptors (module-info.java) to resolve the right modules when compiling and running modules. Modules are resolved from the module path, as compare to classpath.  Classpath is a flat list of types, whereas the module path only contains modules. 
@@ -108,16 +108,16 @@ Let’s take an example where “Main” module requires a module “Library” 
 
 The above module dependency will be described as follows.
 
-module application {
-requires library;
-}
+`module application {`
+`requires library;`
+`}`
 
-module library {
-requires transitive library.part1;
-requires transitive library.part2;
-requires transitive library.part3;
-}
+`module library {`
+`requires transitive library.part1;`
+`requires transitive library.part2;`
+`requires transitive library.part3;`
+`}`
 
 
-Command to compile a modular application =>
-Command to run a modular application => 
+`Command to compile a modular application =>`
+`Command to run a modular application => `
