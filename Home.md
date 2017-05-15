@@ -86,8 +86,8 @@ In order to create module a module descriptor “module-info.java” is used. To
 
 `module <ModuleName> `
 `{`
-`requires <ModuleName>`
-`exports <Package Name> `
+`requires <ModuleName>;`
+`exports <Package Name>; `
 `}`
 
 ### Module Resolution
